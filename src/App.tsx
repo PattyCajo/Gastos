@@ -74,14 +74,14 @@ export default function App() {
       <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Mis gastos</h1>
-          <p className="text-sm text-neutral-500">Todo se guarda en tu navegador, sin cuentas ni servidores.</p>
+          <p className="text-sm text-neutral-400">Todo se guarda en tu navegador, sin cuentas ni servidores.</p>
         </div>
         <div className="flex items-center gap-2 text-sm">
           <select
             value={currency}
             onChange={(e) => setCurrency(e.target.value)}
             aria-label="Moneda"
-            className="rounded-lg border border-neutral-300 bg-white px-3 py-2"
+            className="rounded-lg border border-neutral-700 bg-neutral-900 px-3 py-2"
           >
             {CURRENCIES.map((c) => (
               <option key={c} value={c}>
@@ -92,14 +92,14 @@ export default function App() {
           <button
             type="button"
             onClick={exportJson}
-            className="rounded-lg border border-neutral-300 px-3 py-2 transition hover:bg-neutral-100"
+            className="rounded-lg border border-neutral-700 px-3 py-2 transition hover:bg-neutral-800"
           >
             Exportar
           </button>
           <button
             type="button"
             onClick={() => fileInput.current?.click()}
-            className="rounded-lg border border-neutral-300 px-3 py-2 transition hover:bg-neutral-100"
+            className="rounded-lg border border-neutral-700 px-3 py-2 transition hover:bg-neutral-800"
           >
             Importar
           </button>
@@ -119,14 +119,14 @@ export default function App() {
 
       <ExpenseForm onAdd={addExpense} />
 
-      <nav className="mt-8 inline-flex rounded-xl border border-neutral-200 bg-white p-1">
+      <nav className="mt-8 inline-flex rounded-xl border border-neutral-800 bg-neutral-900 p-1">
         {PERIODS.map((p) => (
           <button
             key={p.value}
             type="button"
             onClick={() => setPeriod(p.value)}
             className={`rounded-lg px-4 py-1.5 text-sm font-medium transition ${
-              period === p.value ? 'bg-neutral-900 text-white' : 'text-neutral-600 hover:bg-neutral-100'
+              period === p.value ? 'bg-indigo-500 text-white' : 'text-neutral-400 hover:bg-neutral-800'
             }`}
           >
             {p.label}
@@ -135,17 +135,17 @@ export default function App() {
       </nav>
 
       <section className="mt-4 grid gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-neutral-200 bg-white p-4">
-          <p className="text-sm text-neutral-500">Total del periodo</p>
+        <div className="rounded-2xl border border-neutral-800 bg-neutral-900 p-4">
+          <p className="text-sm text-neutral-400">Total del periodo</p>
           <p className="mt-1 text-2xl font-semibold tabular-nums">{formatCurrency(total, currency)}</p>
-          <p className="mt-1 text-sm text-neutral-500 first-letter:uppercase">{rangeLabel(period)}</p>
+          <p className="mt-1 text-sm text-neutral-400 first-letter:uppercase">{rangeLabel(period)}</p>
         </div>
-        <div className="rounded-2xl border border-neutral-200 bg-white p-4">
-          <p className="text-sm text-neutral-500">Promedio ({config.buckets} periodos)</p>
+        <div className="rounded-2xl border border-neutral-800 bg-neutral-900 p-4">
+          <p className="text-sm text-neutral-400">Promedio ({config.buckets} periodos)</p>
           <p className="mt-1 text-2xl font-semibold tabular-nums">{formatCurrency(historicAverage, currency)}</p>
         </div>
-        <div className="rounded-2xl border border-neutral-200 bg-white p-4">
-          <p className="text-sm text-neutral-500">Registros</p>
+        <div className="rounded-2xl border border-neutral-800 bg-neutral-900 p-4">
+          <p className="text-sm text-neutral-400">Registros</p>
           <p className="mt-1 text-2xl font-semibold tabular-nums">{inRange.length}</p>
         </div>
       </section>
@@ -159,7 +159,7 @@ export default function App() {
         <ExpenseList expenses={inRange} currency={currency} onDelete={deleteExpense} />
       </section>
 
-      <footer className="mt-10 text-center text-xs text-neutral-400">
+      <footer className="mt-10 text-center text-xs text-neutral-500">
         {expenses.length} gasto(s) guardados · Total histórico {formatCurrency(sum(expenses), currency)}
       </footer>
     </div>

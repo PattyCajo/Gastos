@@ -31,35 +31,35 @@ export function ExpenseForm({ onAdd }: Props) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="grid gap-3 rounded-2xl border border-neutral-200 bg-white p-4 sm:grid-cols-[1fr_1fr_1fr_2fr_auto] sm:items-end"
+      className="grid gap-3 rounded-2xl border border-neutral-800 bg-neutral-900 p-4 sm:grid-cols-[1fr_1fr_1fr_2fr_auto] sm:items-end"
     >
       <label className="text-sm">
-        <span className="mb-1 block text-neutral-500">Monto</span>
+        <span className="mb-1 block text-neutral-400">Monto</span>
         <input
           value={amount}
           onChange={(e) => setAmount(e.target.value)}
           inputMode="decimal"
           placeholder="0.00"
-          className="w-full rounded-lg border border-neutral-300 px-3 py-2 outline-none focus:border-neutral-900"
+          className="w-full rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-2 outline-none placeholder:text-neutral-600 focus:border-indigo-500"
         />
       </label>
 
       <label className="text-sm">
-        <span className="mb-1 block text-neutral-500">Fecha</span>
+        <span className="mb-1 block text-neutral-400">Fecha</span>
         <input
           type="date"
           value={date}
           onChange={(e) => setDate(e.target.value)}
-          className="w-full rounded-lg border border-neutral-300 px-3 py-2 outline-none focus:border-neutral-900"
+          className="w-full rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-2 outline-none focus:border-indigo-500"
         />
       </label>
 
       <label className="text-sm">
-        <span className="mb-1 block text-neutral-500">Categoría</span>
+        <span className="mb-1 block text-neutral-400">Categoría</span>
         <select
           value={category}
           onChange={(e) => setCategory(e.target.value)}
-          className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 outline-none focus:border-neutral-900"
+          className="w-full rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-2 outline-none focus:border-indigo-500"
         >
           {CATEGORIES.map((c) => (
             <option key={c} value={c}>
@@ -70,23 +70,23 @@ export function ExpenseForm({ onAdd }: Props) {
       </label>
 
       <label className="text-sm">
-        <span className="mb-1 block text-neutral-500">Nota</span>
+        <span className="mb-1 block text-neutral-400">Nota</span>
         <input
           value={note}
           onChange={(e) => setNote(e.target.value)}
           placeholder="Opcional"
-          className="w-full rounded-lg border border-neutral-300 px-3 py-2 outline-none focus:border-neutral-900"
+          className="w-full rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-2 outline-none placeholder:text-neutral-600 focus:border-indigo-500"
         />
       </label>
 
       <button
         type="submit"
-        className="rounded-lg bg-neutral-900 px-5 py-2 font-medium text-white transition hover:bg-neutral-700"
+        className="rounded-lg bg-indigo-500 px-5 py-2 font-medium text-white transition hover:bg-indigo-400"
       >
         Agregar
       </button>
 
-      {error && <p className="text-sm text-red-600 sm:col-span-5">{error}</p>}
+      {error && <p className="text-sm text-red-400 sm:col-span-5">{error}</p>}
     </form>
   )
 }
