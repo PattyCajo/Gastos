@@ -34,6 +34,7 @@ export default function App() {
   const inRange = useMemo(() => filterByRange(expenses, start, end), [expenses, start, end])
   const buckets = useMemo(() => buildBuckets(expenses, period, config.buckets), [expenses, period, config.buckets])
   const total = sum(inRange)
+  const categories = useMemo(() => totalsByCategory(inRange), [inRange])
   const historicAverage = buckets.length > 0 ? buckets.reduce((acc, b) => acc + b.total, 0) / buckets.length : 0
 
   function addExpense(expense: Expense) {
@@ -137,7 +138,7 @@ export default function App() {
         <div className="rounded-2xl border border-neutral-200 bg-white p-4">
           <p className="text-sm text-neutral-500">Total del periodo</p>
           <p className="mt-1 text-2xl font-semibold tabular-nums">{formatCurrency(total, currency)}</p>
-          <p className="mt-1 text-sm capitalize text-neutral-500">{rangeLabel(period)}</p>
+          <p className="mt-1 text-sm text-neutral-500 first-letter:uppercase">{rangeLabel(period)}</p>
         </div>
         <div className="rounded-2xl border border-neutral-200 bg-white p-4">
           <p className="text-sm text-neutral-500">Promedio ({config.buckets} periodos)</p>
@@ -149,9 +150,9 @@ export default function App() {
         </div>
       </section>
 
-      <section className="mt-4 grid gap-4 lg:grid-cols-[3fr_2fr]">
+      <section className={`mt-4 grid gap-4 ${categories.length > 0 ? 'lg:grid-cols-[3fr_2fr]' : ''}`}>
         <TrendChart buckets={buckets} currency={currency} />
-        <CategoryBreakdown items={totalsByCategory(inRange)} currency={currency} />
+        <CategoryBreakdown items={categories} currency={currency} />
       </section>
 
       <section className="mt-4">
